@@ -3,47 +3,78 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Classification Result</title>
+    <title>Analysis Report | Hematovision</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <div class="container result-container">
-        <header>
-            <h1>Classification Result</h1>
+    <div class="main-wrapper">
+        <header class="app-header">
+            <div class="logo">🔬 Hematovision</div>
         </header>
 
-        <div class="result-content">
-            <div class="image-preview">
-                <img src="{{ url_for('static', filename='images/' + image_file) }}" alt="Uploaded blood cell image">
-            </div>
-
-            <div class="prediction-result">
-                <div class="result-card">
-                    <h3>Predicted Cell Type:</h3>
-                    <p class="prediction">{{ prediction }}</p>
-                    <div class="confidence">Confidence: {{ confidence }}</div>
+        <main class="container result-container">
+            <div class="result-card">
+                <div class="result-header">
+                    <h1>Analysis Complete</h1>
+                    <p>Microscopic Blood Cell Classification Report</p>
                 </div>
+                
+                <div class="classification-grid">
+                    <!-- Left: Result Details -->
+                    <div class="details-section">
+                        <div class="prediction-box">
+                            <span class="label">Detected Cell Type</span>
+                            <h2 class="prediction-value">{{ prediction }}</h2>
+                        </div>
 
-                <div class="cell-info">
-                    <h4>About {{ prediction }}:</h4>
-                    <div class="info-content">
-                        {% if prediction == "Eosinophil" %}
-                        <p>Eosinophils are white blood cells that combat multicellular parasites and certain infections.</p>
-                        {% elif prediction == "Lymphocyte" %}
-                        <p>Lymphocytes are white blood cells that are part of the immune system, including B cells and T cells.</p>
-                        {% elif prediction == "Monocyte" %}
-                        <p>Monocytes are the largest type of white blood cell and can differentiate into macrophages.</p>
-                        {% else %}
-                        <p>Neutrophils are the most abundant white blood cells and form an essential part of the innate immune system.</p>
-                        {% endif %}
+                        <div class="confidence-box">
+                            <div class="confidence-header">
+                                <span class="label">Confidence Score</span>
+                                <span class="confidence-value">{{ confidence }}</span>
+                            </div>
+                            <!-- Assuming confidence is a string like "95.50%", strip % for width -->
+                             {% set conf_val = confidence | replace('%', '') | float %}
+                            <div class="progress-container">
+                                <div class="progress-bar" style="width: {{ conf_val }}%"></div>
+                            </div>
+                        </div>
+
+                        <div class="info-box">
+                            <h3>About this Cell Type</h3>
+                            <div class="info-content">
+                                {% if prediction == "RBC" %}
+                                    <p><strong>Red Blood Cells (Erythrocytes)</strong> carry oxygen to tissues. They create the red color of blood.</p>
+                                {% elif prediction == "WBC" %}
+                                    <p><strong>White Blood Cells (Leukocytes)</strong> protect the body against infectious diseases and foreign invaders.</p>
+                                {% elif prediction == "Platelet" %}
+                                    <p><strong>Platelets (Thrombocytes)</strong> are small cell fragments involved in blood clotting.</p>
+                                {% else %}
+                                    <p>Analysis complete regarding {{ prediction }}.</p>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="action-area">
+                            <a href="{{ url_for('home') }}" class="btn-primary">Analyze Another Sample</a>
+                        </div>
+                    </div>
+
+                    <!-- Right: Image Preview -->
+                    <div class="image-section">
+                        <div class="image-wrapper">
+                            <!-- Ensure image path matches app.py logic -->
+                            <img src="{{ url_for('static', filename='images/' + image_file) }}" alt="Analyzed Blood Cell" class="analyzed-image">
+                        </div>
+                        <div class="file-name">Source: {{ image_file }}</div>
                     </div>
                 </div>
             </div>
-        </div>
+        </main>
 
-        <div class="actions">
-            <a href="{{ url_for('home') }}" class="btn">Analyze Another Image</a>
-        </div>
+        <footer>
+            <p>&copy; 2026 Hematovision Team. AI-Powered Diagnostics.</p>
+        </footer>
     </div>
 </body>
 </html>
