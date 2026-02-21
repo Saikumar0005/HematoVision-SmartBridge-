@@ -3,7 +3,7 @@
 An intelligent web-based application for automatic blood cell classification using Transfer Learning and MobileNetV2 deep learning model.
 
 **Project Title:** Hematovision - An Advanced Blood cells classification using Transfer Learning  
-**Team ID:** LTVIP2026TMIDS65885  
+**Team ID:** LTVIP2026TMIDS65897 
 **Program:** SmartBridge Long Internship
 
 ---
@@ -12,10 +12,10 @@ An intelligent web-based application for automatic blood cell classification usi
 
 | Role            | Name                          |
 | --------------- | ----------------------------- |
-| **Team Leader** | Rayapudi Anil Kumar           |
-| **Team Member** | Rebba Gopi                    |
-| **Team Member** | Sakhamuri Bharath Chandra Sai |
-| **Team Member** | Sane Sasikala                 |
+| **Team Leader** | Tiruvidhi Sai Kumar           |
+| **Team Member** | Uppiretla Venkata Vaishnavi   |
+| **Team Member** | Urumu Mahendran               |
+| **Team Member** | Vadde Jessy Babu              |
 
 ---
 
